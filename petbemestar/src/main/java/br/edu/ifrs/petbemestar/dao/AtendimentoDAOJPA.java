@@ -45,13 +45,13 @@ public class AtendimentoDAOJPA implements AtendimentoDAO{
 	}
 
 	@Override
-	public boolean existeHorarioOcupado(LocalDateTime dataHora) {
+	public boolean existeHorarioOcupado(LocalDateTime dataHora) {//verifica se já existe algum atendimento naquela exata dataHora, que nao seja DESMARCADO
 		Long quantidade = em.createQuery("SELECT  COUNT(a) FROM Atendimento a WHERE a.dataHora = :dataHora AND a.situacao <> :desmarcado", Long.class).setParameter("dataHora", dataHora).setParameter("desmarcado", SituacaoAtendimento.DESMARCADO).getSingleResult();
 		return quantidade > 0;
 	}
 
 	@Override
-	public BigDecimal calcularFaturamentoPeriodo(int ano, int mes) {
+	public BigDecimal calcularFaturamentoPeriodo(int ano, int mes) {//soma os valore apenas dos atendiemtnos com situacao REALIZADO dentro do mes e ano escolhidos
 		BigDecimal total = em.createQuery("SELECT SUM(a.valor) FROM Atendimento a WHERE YEAR(a.dataHora) = :ano AND MONTH(a.dataHora) = :mes AND a.situacao = :realizado", BigDecimal.class).setParameter("ano", ano).setParameter("mes", mes).setParameter("realizado", SituacaoAtendimento.REALIZADO).getSingleResult();
 		return total != null ? total : BigDecimal.ZERO;
 	}
