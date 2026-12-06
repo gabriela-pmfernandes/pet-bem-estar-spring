@@ -7,12 +7,11 @@
 </head>
 <body>
 	<header>
-		<img src="/img/logo/pet-bem-estar.jpg" alt="logo Pet Bem-Estar" class="logo">
+		<img src="/img/logo-pet-bem-estar.jpg" alt="logo Pet Bem-Estar" class="logo">
 	</header>
 	<h1>Animais Cadastrados</h1>
 	<p th:if="${session.usuarioLogado}">
-		Usuario: <span th:text="${session.usuarioLogado.nomeUsuario}">Marlene</span>
-		<a href="/sair">Sair</a>
+		Usuario: <span th:text="${session.usuarioLogado.nomeUsuario}">Marlene</span> | <a href="/paginas/tutores">Tutores</a> | <a href="/paginas/atendimentos">Atendimentos</a> | <a href="/sair">Sair</a>
 	</p>
 	<table border="1">
 		<thead>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<title>Atendimentos</title>
+	<link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+	<header>
+		<img src="/img/logo-pet-bem-estar.jpg" alt="Logo Pet Bem-Estar" class="logo">
+		<h1>Atendimentos</h1>
+	</header>
+	
+	<p th:if="${session.usuarioLogado}">
+		Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}">Marlene</span> |
+		<a href="/paginas/tutores">Tutores</a> |
+		<a href="/paginas/animais">Animais</a> |
+		<a href="/sair">Sair</a>
+	</p>
+	
+	<p>
+		<a href="/paginas/atendimentos/nova">Marcar novo atendimento</a> |
+		<a th:if="${!apenasHoje}" href="/paginas/atendimentos?hoje=true">Ver Atendimentos de Hoje(Balcão)</a>
+		<a th:if="${apenasHoje}" href="/paginas/atendimentos">Ver todos os Atendimentos</a>
+	</p>
+	<p>
+		<strong>Total exibido:</strong> <span th:text="${totalAtendimentos}">0</span> atendimento(s) |
+		<strong>Pendentes (Marcados):</strong> <span th:text="${totalPendentes}">0</span>
+	</p>
+	
+	<form method="get" action="/paginas/atendimentos">
+	<p>
+		<strong>Faturamento do Mês (Realizados):</strong>
+		R$ <span th:text="${#numbers.formatDecimal(faturamentoMes, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+		-Mês: <input type="number" name="mes" min="1" max="12" th:value="${mesSelecionado}" style="width: 70px;">
+		Ano: <input type="number" name="ano" min="2020" max="2100" th:value="${anoSelecionado}" style="width: 90px;">
+		<button type="submit">Consultar Mês</button>
+	</p>
+	</form>
+	<table>
+		<thead>
+			<tr>
+				<th>Animal</th>
+				<th>Tutor</th>
+				<th>Serviço</th>
+				<th>Dia</th>
+				<th>Data</th>
+				<th>Hora</th>
+				<th>Valor</th>
+				<th>Situação</th>
+				<th>Alterar Situação</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="a : ${atendimentos}" th:style="${a.situacao.name() == 'MARCADO'} ? 'background-color:#FFF2D9; font-weight: bold;' : ''">
+				<td> 
+					<a th:href="@{/paginas/animais/{id}(id=${a.animal.id})}" th:text="${a.animal.nome}"></a>
+				</td>
+				<td th:text="${a.animal.tutor.nome}"></td>
+				<td th:text="${a.tipoServico.nome}"></td>
+				<td th:text="${#temporals.format(a.dataHora, 'EEEE')}"></td>
+				<td th:text="${#temporals.format(a.dataHora, 'dd/MM/yyyy')}"></td>
+				<td th:text="${#temporals.format(a.dataHora, 'HH:mm')}"></td>
+				<td th:text="${'R$ ' + #numbers.formatDecimal(a.valor, 1, 'POINT', 2, 'COMMA')}"></td>
+				<td th:text="${a.situacao.nome}"></td>
+				<td>
+					<form method="post" th:action="@{/paginas/atendimentos/{id}/situacao(id=${a.id})}" style="display:inline;">
+						<button type="submit" name="situacao" value="REALIZADO">Realizado</button>
+						<button type="submit" name="situacao" value="DESMARCADO">Desmarcado</button>
+						<button type="submit" name="situacao" value="FALTOU">Faltou</button>
+					</form>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>
