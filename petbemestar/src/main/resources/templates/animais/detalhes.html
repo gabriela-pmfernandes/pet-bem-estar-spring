@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<title>Histórico do Animal</title>
+	<link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+	<header>
+		<img src="/img/logo-pet-bem-estar.jpg" alt="Logo Pet Bem-Estar" class="logo">
+		<h1>Histórico de atendimentos: <span th:text="${animal.nome}"></span></h1>
+	</header>
+	
+	<p th:if="${session.usuarioLogado}">
+		Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}">Marlene</span> |
+		<a href="/paginas/animais">Voltar para Animais</a> |
+		<a href="/paginas/atendimentos">Atendimentos</a> |
+		<a href="/sair">Sair</a>
+	</p>
+	<p>
+		<strong>Espécie:</strong> <span th:text="${animal.tipo.nome}"></span>
+		<strong>Porte:</strong> <span th:text="${animal.porte.nome}"></span>
+		<strong>Tutor:</strong> <span th:text="${animal.tutor.nome}"></span>
+	</p>
+	<table>
+		<thead>
+			<tr>
+				<th>Serviço</th>
+				<th>Dia</th>
+				<th>Data</th>
+				<th>Hora</th>
+				<th>Valor</th>
+				<th>Situação</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="a : ${atendimentos}">
+				<td th:text="${a.tipoServico.nome}"></td>
+				<td th:text="${#temporals.format(a.dataHora, 'EEEE')}"></td>
+				<td th:text="${#temporals.format(a.dataHora, 'dd/MM/yyyy')}"></td>
+				<td th:text="${#temporals.format(a.dataHora, 'HH:mm')}"></td>
+				<td th:text="${'R$ ' + #numbers.formatDecimal(a.valor, 1, 'POINT', 2, 'COMMA')}"></td>
+				<td th:text="${a.situacao.nome}"></td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

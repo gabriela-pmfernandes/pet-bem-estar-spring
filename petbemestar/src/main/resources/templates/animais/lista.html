@@ -24,7 +24,7 @@
 		</thead>
 		<tbody>
 			<tr th:each="a : ${animais}">
-				<td th:text="${a.nome}"></td>
+				<td><a th:href="@{/paginas/animais/{id}(id=${a.id})}" th:text="${a.nome}"></a></td>
 				<td th:text="${a.tipo.nome}"></td>
 				<td th:text="${a.porte.nome}"></td>
 				<td th:text="${a.tutor.nome}"></td>
