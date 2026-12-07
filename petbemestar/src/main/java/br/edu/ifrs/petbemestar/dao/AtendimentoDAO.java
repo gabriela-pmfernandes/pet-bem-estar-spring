@@ -15,5 +15,6 @@ public interface AtendimentoDAO {
 	boolean existeHorarioOcupado(LocalDateTime dataHora);
 	BigDecimal calcularFaturamentoPeriodo(int ano, int mes);
 	List<Atendimento> listarPorPeriodo(LocalDateTime inicio, LocalDateTime fim);
+	boolean existeHorarioOcupadoParaOutro(LocalDateTime dataHora, Long idIgnorado);
 
 }

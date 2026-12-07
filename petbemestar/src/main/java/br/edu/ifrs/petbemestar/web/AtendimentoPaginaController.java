@@ -83,4 +83,34 @@ public class AtendimentoPaginaController {
 		service.alterarSituacao(id, situacao);
 		return "redirect:/paginas/atendimentos";
 	}
+	
+	@GetMapping("/paginas/atendimentos/{id}/editar")
+	public String edicao(@PathVariable Long id, Model model) {
+		model.addAttribute("atendimento", service.buscarPorId(id));
+		model.addAttribute("animais", animalService.listarTodos());
+		model.addAttribute("tiposServico", TipoServico.values());
+		model.addAttribute("situacoes", SituacaoAtendimento.values());
+		return "atendimentos/edicao";
+	}
+	
+	@PostMapping("/paginas/atendimentos/editar")
+	public String atualizar(@Valid @ModelAttribute Atendimento atendimento, BindingResult resultado, Model model) {
+		if(resultado.hasErrors()) {
+			model.addAttribute("animais", animalService.listarTodos());
+			model.addAttribute("tiposServico", TipoServico.values());
+			model.addAttribute("situacoes", SituacaoAtendimento.values());
+			return "atendimentos/edicao";
+		}
+		try {
+			service.atualizar(atendimento);
+			return "redirect:/paginas/atendimentos";
+		}catch(RegraDeNegocioException e) {
+			model.addAttribute("erro", e.getMessage());
+			model.addAttribute("animais", animalService.listarTodos());
+			model.addAttribute("tiposServico", TipoServico.values());
+			model.addAttribute("situacoes", SituacaoAtendimento.values());
+			return"atendimentos/edicao";
+		}
+	}
+	
 }

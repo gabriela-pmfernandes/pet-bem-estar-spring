@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<title>Editar atendimento</title>
+	<link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+	<header>
+		<img src="/img/logo-pet-bem-estar.jpg" alt="Logo Pet Bem-Estar" class="logo">
+		<h1>Editar Atendimento</h1>
+	</header>
+	<p th:if="${session.usuarioLogado}">
+	Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}">Marlene</span> |
+	<a href="/paginas/atendimentos">Voltar para Atendimentos</a> |
+	<a href="/sair">Sair</a> 
+	</p>
+	
+	<p class="erro" th:if="${erro}" th:text="${erro}"></p>
+	<form method="post" th:action="@{/paginas/atendimentos/editar}" th:object="${atendimento}">
+		<input type="hidden" th:field="*{id}">
+		<p>
+			<label>Animal:</label>
+			<select th:field="*{animal.id}">
+				<option th:each="a : ${animais}" th:value="${a.id}" th:text="${a.nome + '(' + a.tutor.nome + ')'}"></option>
+			</select>
+			<span class="erro" th:errors="*{animal}"></span>
+		</p>
+		<p>
+			<label>Serviço:</label>
+			<select th:field="*{tipoServico}">
+				<option th:each="t : ${tiposServico}" th:value="${t}" th:text="${t.nome}"></option>
+			</select>
+			<span class="erro" th:errors="*{tipoServico}"></span>
+		</p>
+		<p>
+			<label>Data e Horário:</label>
+			<input type="datetime-local" th:field="*{dataHora}">
+			<span class="erro" th:errors="*{dataHora}"></span>
+		</p>
+		<p>
+			<label>Valor (R$):</label>
+			<input type="number" step="0.01" th:field="*{valor}">
+			<span class="erro" th:errors="*{valor}"></span>
+		</p>
+		<p>
+			<label>Situação:</label>
+			<select th:field="*{situacao}">
+				<option th:each="s : ${situacoes}" th:value="${s}" th:text="${s.nome}"></option>
+			</select>
+		</p>
+		<button type="submit">Salvar Alterações</button>
+	</form>
+</body>
+</html>

@@ -63,8 +63,10 @@
 				<td th:text="${#temporals.format(a.dataHora, 'HH:mm')}"></td>
 				<td th:text="${'R$ ' + #numbers.formatDecimal(a.valor, 1, 'POINT', 2, 'COMMA')}"></td>
 				<td th:text="${a.situacao.nome}"></td>
+				
 				<td>
-					<form method="post" th:action="@{/paginas/atendimentos/{id}/situacao(id=${a.id})}" style="display:inline;">
+					<a th:href="@{/paginas/atendimentos/{id}/editar(id=${a.id})}">Editar</a>
+					<form method="post" th:action="@{/paginas/atendimentos/{id}/situacao(id=${a.id})}" style="display:inline; margin-left: 8px;">
 						<button type="submit" name="situacao" value="REALIZADO">Realizado</button>
 						<button type="submit" name="situacao" value="DESMARCADO">Desmarcado</button>
 						<button type="submit" name="situacao" value="FALTOU">Faltou</button>

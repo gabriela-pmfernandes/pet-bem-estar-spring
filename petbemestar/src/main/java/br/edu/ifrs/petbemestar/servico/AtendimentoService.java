@@ -88,5 +88,28 @@ public class AtendimentoService {
 	public long contarPendentes(List<Atendimento> atendimentos) {
 		return atendimentos.stream().filter(a->a.getSituacao() == SituacaoAtendimento.MARCADO).count();
 	}
+	
+	public Atendimento buscarPorId(Long id) {
+		return dao.buscarPorId(id);
+	}
+	
+	public void atualizar(Atendimento atendimento) {
+		if(atendimento.getAnimal() == null || atendimento.getAnimal().getId()==null) {
+			throw new RegraDeNegocioException("Selecione um animal válido");
+			
+		}
+		Animal animal = animalDao.buscarPorId(atendimento.getAnimal().getId());
+		if(animal == null) {
+			throw new RegraDeNegocioException("Animal nao encontrado");
+		}
+		atendimento.setAnimal(animal);
+		
+		validarDiasConsulta(atendimento);
+		
+		if(dao.existeHorarioOcupadoParaOutro(atendimento.getDataHora(), atendimento.getId())) {
+			throw new RegraDeNegocioException("Já existe outro atendimento marcado para este dia e horário");
+		}
+		dao.atualizar(atendimento);
+	}
 
 }

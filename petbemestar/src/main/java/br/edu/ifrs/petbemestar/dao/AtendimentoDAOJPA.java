@@ -61,6 +61,11 @@ public class AtendimentoDAOJPA implements AtendimentoDAO{
 		return em.createQuery("SELECT a FROM Atendimento a WHERE a.dataHora >= :inicio AND a.dataHora <= :fim ORDER BY a.dataHora ASC", Atendimento.class).setParameter("inicio", inicio).setParameter("fim", fim).getResultList();
 	}
 	
+	@Override
+	public boolean existeHorarioOcupadoParaOutro(LocalDateTime dataHora, Long idIgnorado) {
+		Long quantidade = em.createQuery("SELECT COUNT(a) FROM Atendimento a WHERE a.dataHora = :dataHora AND  a.situacao <> :desmarcado AND a.id <> :idIgnorado", Long.class).setParameter("dataHora", dataHora).setParameter("desmarcado", SituacaoAtendimento.DESMARCADO).setParameter("idIgnorado", idIgnorado).getSingleResult();
+		return quantidade > 0;
+	}
 	
 	
 
